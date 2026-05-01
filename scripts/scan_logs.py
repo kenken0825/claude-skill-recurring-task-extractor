@@ -23,9 +23,13 @@ SKIP_TAGS = (
     "<ide_opened_file>",
     "<ide_selection>",
     "<local-command-stdout>",
+    "<local-command-caveat>",
+    "<task-notification>",
     "Caveat:",
     "Base directory for this skill:",
     "[Request interrupted",
+    "[SUGGESTION MODE",
+    "This session is being continued from a previous conversation",
 )
 
 TAG_STRIP_RE = re.compile(r"<ide_opened_file>.*?</ide_opened_file>", re.DOTALL)
@@ -150,6 +154,11 @@ def main():
                 print(f"[scan] processed {i}/{len(files)}", file=sys.stderr)
             # exclude observer / memory rebuild sessions
             if "observer-sessions" in str(p) or "memory-rebuild" in str(p):
+                continue
+            # Subagent dispatch logs are internal pipeline messages from other
+            # skills, not user-typed recurring tasks. Excluding them avoids
+            # treating "Skillツールで X を起動" boilerplate as a user pattern.
+            if "/subagents/" in str(p):
                 continue
             data = scan_session(p)
             if not data:

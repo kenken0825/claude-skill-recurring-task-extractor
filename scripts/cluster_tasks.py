@@ -41,6 +41,17 @@ STOP_ALPHA = {
     "true", "false", "null", "none", "self", "main", "auto",
     "show", "list", "create", "delete", "update", "add", "fix",
     "claude-data", "config", "settings", "https",
+    "your", "summary", "request", "look", "src", "next", "below",
+    "these", "type", "session", "previous", "conversation", "context",
+    "earlier", "portion", "above", "messages", "message", "first",
+    "originally", "asked", "started", "doing", "continued", "summarized",
+    "discussion", "based", "should", "could", "would", "very",
+    "explore", "codebase", "understand", "directory", "structure", "project",
+    "about", "page", "pages", "routes", "exist", "thoroughly",
+    "suggestion", "mode", "suggest", "user", "naturally", "type",
+    "recent", "original", "instructions", "look",
+    "task-notification", "tool-use-id", "output-file",
+    "private", "tmp",
 }
 
 # Slash command at start of line (real /command), not embedded path
